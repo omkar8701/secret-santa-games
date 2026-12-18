@@ -1,0 +1,9 @@
+{
+  "name": "secret-santa-game",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/run-tests.js" },
+  "dependencies": { "@supabase/supabase-js": "^2.45.0" },
+  "devDependencies": { "pg": "^8.23.1" }
+}

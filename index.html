@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa – Play &amp; Get a Gift</title>
+<meta name="theme-color" content="#072a1a">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+<div class="lights" aria-hidden="true"></div>
+
+<main>
+  <!-- ============ 1. WELCOME ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="card">
+      <div class="hero-emoji" aria-hidden="true"><span>🎄</span><span>🎁</span><span>🎅</span></div>
+      <h1>SECRET SANTA – PLAY &amp; GET A GIFT</h1>
+      <p class="sub">Spin the wheel and discover who you're surprising this Christmas!</p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="Type your name" maxlength="40" required autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="code">Your personal access code</label>
+          <input id="code" class="code" type="text" placeholder="• • • • • •" maxlength="12" required autocapitalize="characters" spellcheck="false">
+        </div>
+        <button class="btn" id="login-btn" type="submit">🎁 Enter the game</button>
+        <p class="msg" id="login-msg" role="alert"></p>
+      </form>
+      <p class="hint">Only the invited team members can play. Your organiser gave you a personal code.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. SPINNER ============ -->
+  <section class="screen wide" id="screen-game">
+    <div class="bar">
+      <span class="pill">🎅 <span id="who"></span> <button id="logout" title="Sign out">· Sign out</button></span>
+      <button class="icon-btn" id="sound-btn" title="Christmas music">🔔</button>
+    </div>
+
+    <div class="card" style="padding-bottom: 26px;">
+      <h2 id="game-title">Spin the Wheel!</h2>
+
+      <div class="wheel-wrap">
+        <svg class="pointer" viewBox="0 0 46 62" id="pointer" aria-hidden="true">
+          <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
+          <path d="M23 60 L4 20 A21 21 0 1 1 42 20 Z" fill="url(#pg)" stroke="#5c0715" stroke-width="2.5"/>
+          <circle cx="23" cy="19" r="7" fill="#c8102e" stroke="#5c0715" stroke-width="2"/>
+        </svg>
+        <canvas id="wheel" width="1040" height="1040"></canvas>
+        <button class="spin-center" id="spin-btn" disabled>SPIN</button>
+      </div>
+
+      <p class="status-line" id="status-line"></p>
+      <div class="progress">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <small id="progress-text"></small>
+      </div>
+      <div class="legend"><span>🔒 = already picked by someone</span><span>⭐ = you</span></div>
+      <button class="btn gold hidden" id="reveal-btn">🎁 Show my Secret Santa pick</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 4. WINNER POPUP ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="modal">
+    <span class="deco a">🎄</span><span class="deco b">⭐</span><span class="deco c">🎁</span><span class="deco d">❄️</span>
+    <div class="santa">🎅</div>
+    <h2 id="win-title">CONGRATULATIONS!</h2>
+    <p class="lead">You are the Secret Santa of...</p>
+    <div class="winner" id="winner-name"></div>
+    <p class="secret">🤫 Your Secret Santa identity is a secret. Don't tell anyone!</p>
+    <button class="btn gold" id="gotit">Got it!</button>
+  </div>
+</div>
+
+<script src="fx.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
